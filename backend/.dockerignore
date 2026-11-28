@@ -1,0 +1,36 @@
+# Dependency directories
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+
+# Environment and sensitive configuration
+.env
+.env.*
+!.env.example
+
+# Git repository
+.git/
+.gitignore
+
+# Tests and Coverage
+coverage/
+tests/
+*.test.js
+*.spec.js
+
+# Logs and runtime data
+logs/
+*.log
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Documentation and markdown notes
+*.md
+!README.md

@@ -1,4 +1,6 @@
 const sensorService = require("../services/sensor.service");
+const alertService = require("../services/alert.service");
+const mlService = require("../services/ml.service");
 
 const receiveSensorData = async (req, res) => {
     try {
@@ -27,10 +29,21 @@ const receiveSensorData = async (req, res) => {
             });
         }
 
+        // Return HTTP 201 immediately so ground station is never delayed
         res.status(201).json({
             success: true,
             message: "Sensor data saved successfully",
             data: savedSensor
+        });
+
+        // Asynchronously check alerts and update ML forecast in background
+        setImmediate(async () => {
+            try {
+                await alertService.checkSensorAlerts(savedSensor, io);
+                mlService.triggerAutoForecast(savedSensor.nodeId, io);
+            } catch (bgErr) {
+                console.error("[Background Processing Error]:", bgErr.message);
+            }
         });
 
     } catch (error) {

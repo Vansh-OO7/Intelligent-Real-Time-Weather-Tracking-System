@@ -21,15 +21,28 @@ app.use(cors({
 
 app.use(express.json());
 
+// Import Route Handlers
 const sensorRoutes = require("./routes/sensor.routes");
 const healthRoutes = require("./routes/health.routes");
+const forecastRoutes = require("./routes/forecast.routes");
+const mlRoutes = require("./routes/ml.routes");
+const analyticsRoutes = require("./routes/analytics.routes");
+const alertRoutes = require("./routes/alert.routes");
+const reportRoutes = require("./routes/report.routes");
 
 // Health check endpoints (both root and versioned)
 app.use("/health", healthRoutes);
 app.use("/api/v1/health", healthRoutes);
 
-// API routes
+// Core Ingestion and Sensor API
 app.use("/api/v1/sensor-data", sensorRoutes);
+
+// Intelligence & Feature Extensions
+app.use("/api/v1/forecast", forecastRoutes);
+app.use("/api/v1/ml", mlRoutes);
+app.use("/api/v1/analytics", analyticsRoutes);
+app.use("/api/v1/alerts", alertRoutes);
+app.use("/api/v1/reports", reportRoutes);
 
 // Root route for cloud deployment verification
 app.get("/", (req, res) => {
@@ -40,10 +53,14 @@ app.get("/", (req, res) => {
         endpoints: {
             latest: "/api/v1/sensor-data/latest",
             history: "/api/v1/sensor-data/history",
-            node: "/api/v1/sensor-data/node/:nodeId"
+            node: "/api/v1/sensor-data/node/:nodeId",
+            forecast: "/api/v1/forecast/:nodeId",
+            mlStatus: "/api/v1/ml/status",
+            analytics: "/api/v1/analytics/:nodeId",
+            alerts: "/api/v1/alerts",
+            reports: "/api/v1/reports/:nodeId"
         }
     });
 });
 
 module.exports = app;
-

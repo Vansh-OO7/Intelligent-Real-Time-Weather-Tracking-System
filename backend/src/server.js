@@ -43,8 +43,9 @@ const startServer = async () => {
     try {
         await connectDB();
 
-        server.listen(PORT, () => {
-            console.log(`🚀 Server running on port ${PORT}`);
+        const host = "0.0.0.0";
+        server.listen(PORT, host, () => {
+            console.log(`🚀 Server running on port ${PORT} (host: ${host})`);
         });
 
     } catch (error) {
